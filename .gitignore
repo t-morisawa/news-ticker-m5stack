@@ -1,0 +1,17 @@
+# Wi-Fiの認証情報を含むためコミットしない
+firmware/news_ticker_m5stack/config.h
+firmware/news_ticker_m5stack/capture_config.h
+
+# ビルド成果物
+build/
+*.bin
+*.elf
+*.map
+
+# 画面キャプチャ(デバッグ)
+captures/
+
+# OS / エディタ
+.DS_Store
+.vscode/
+*.swp
