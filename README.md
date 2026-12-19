@@ -49,13 +49,15 @@ arduino-cli monitor -p /dev/cu.usbserial-XXXX -c baudrate=115200
 
 ## 画面の見え方
 
-- ヘッダー: `AI NEWS` と現在の記事番号（例: `3/28`）
-- 上段: 見出し（`lgfxJapanGothic_24`、M5GFX内蔵の日本語ビットマップフォント）
-- 下段: ソース名（`lgfxJapanGothic_16`）
+- ヘッダー: 左にサイト名（ソース名）を固定表示、右に記事番号（例: `3/28`）
+- 1行目: 見出し（`lgfxJapanGothic_24`、M5GFX内蔵の日本語ビットマップフォント）。本文が流れ切るまで、左に抜けるたびに右からループする
+- 2行目: 本文（`lgfxJapanGothic_16`、フィードの `summary` 全文）
 - 下部: フィードの `generatedAt` と進捗バー
+- 本文が左端まで流れ切ったら次の記事へ進む（切り替え待ちなし）
+- スクロール速度は `config.h` の `TICKER_SPEED_PX_PER_SEC`（既定 90px/秒）
 
 フィードの形式は news-schedule 側の [`src/feed/schema.ts`](../news-schedule/src/feed/schema.ts) に合わせています。
-`version` が 1〜2 以外、JSONが不正、HTTPエラーなどの場合は起動画面にエラー内容を表示して停止します。
+`version` が 1 または 2 以外、JSONが不正、HTTPエラーなどの場合は起動画面にエラー内容を表示して停止します（version 1 は本文なしとして表示）。
 
 ## 画面キャプチャ（デバッグ）
 
