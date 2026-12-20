@@ -55,6 +55,8 @@ arduino-cli monitor -p /dev/cu.usbserial-XXXX -c baudrate=115200
 - 下部: フィードの `generatedAt` と進捗バー
 - 本文が左端まで流れ切ったら次の記事へ進む（切り替え待ちなし）
 - スクロール速度は `config.h` の `TICKER_SPEED_PX_PER_SEC`（既定 90px/秒）
+- 画面下部の A / B / C ボタンのいずれかを押すたびに、通常表示と「電車内広告風」表示を切り替え
+  - 電車内広告風: 見出しと本文を一行につなげた色 `#CAA26E` の文字だけをスクロール（ヘッダー・記事番号・取得日時・進捗バーは非表示）。速度は通常表示の2.25倍
 
 フィードの形式は news-schedule 側の [`src/feed/schema.ts`](../news-schedule/src/feed/schema.ts) に合わせています。
 `version` が 1 または 2 以外、JSONが不正、HTTPエラーなどの場合は起動画面にエラー内容を表示して停止します（version 1 は本文なしとして表示）。
